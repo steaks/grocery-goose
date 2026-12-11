@@ -1,0 +1,30 @@
+# The web app. Built from the web-ui/ folder: see deploy-web-ui in the Makefile.
+
+# =============================================
+# Stage 1: Builder
+# =============================================
+FROM node:24-slim AS builder
+
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY . .
+RUN npm run build
+
+# =============================================
+# Stage 2: Runner
+# =============================================
+FROM node:24-slim AS runner
+
+WORKDIR /app
+# server.ts only uses Node itself, so no packages are needed.
+COPY --from=builder /app/dist ./dist
+COPY server.ts ./server.ts
+
+USER node
+
+ENV NODE_ENV=production
+ENV PORT=8080
+EXPOSE 8080
+
+CMD ["node", "server.ts"]

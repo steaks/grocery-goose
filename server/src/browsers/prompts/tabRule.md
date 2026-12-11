@@ -1,0 +1,1 @@
+- The browser starts with an empty about:blank tab. Open the first website in that tab, not in a new one.

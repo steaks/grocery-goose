@@ -1,0 +1,1594 @@
+:root {
+  color-scheme: light;
+
+  --page: #fff;
+  --surface: #fff;
+  --sunken: #f6f4f5;
+  --line: #e8e3e5;
+  --text: #2b2125;
+  --muted: #6b6064;
+
+  --brand: #c8265d;
+  --brand-strong: #a11a49;
+  --on-brand: #fff;
+  --lemon: #ffe685;
+  --danger: #9a3a08;
+  --danger-soft: #ffebd9;
+
+  --bar: 3.75rem;
+  --list-width: clamp(20rem, 30vw, 34rem);
+  --radius: 1.25rem;
+  --radius-small: 0.75rem;
+  --shadow: 0 1px 2px rgb(43 33 37 / 6%), 0 6px 20px rgb(43 33 37 / 6%);
+
+  font-family: "Figtree Variable", system-ui, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--page);
+  accent-color: var(--brand);
+}
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2 {
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+a {
+  color: var(--brand);
+  text-underline-offset: 0.15em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Buttons, and links that look like them */
+
+button,
+.button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2.5rem;
+  padding: 0.4rem 1.1rem;
+  border: 0;
+  border-radius: 99rem;
+  font: inherit;
+  font-weight: 650;
+  text-decoration: none;
+  color: var(--brand-strong);
+  background: var(--sunken);
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+:is(button, .button):hover:not(:disabled) {
+  background: var(--line);
+}
+
+.primary {
+  color: var(--on-brand);
+  background: var(--brand);
+}
+
+.primary:hover:not(:disabled) {
+  background: var(--brand-strong);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.quiet {
+  color: var(--muted);
+  background: none;
+}
+
+/* Messages from the app */
+
+[role="alert"] {
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-small);
+  color: var(--danger);
+  background: var(--danger-soft);
+  overflow-wrap: anywhere;
+}
+
+[role="status"] {
+  color: var(--muted);
+}
+
+#root > [role] {
+  width: fit-content;
+  margin: 20vh auto 0;
+}
+
+.working::before {
+  content: "";
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-right: 0.6rem;
+  border-radius: 50%;
+  background: var(--brand);
+  animation: pulse 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+  to {
+    opacity: 0.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .working::before {
+    animation: none;
+  }
+}
+
+.logo {
+  display: block;
+  width: 4rem;
+  height: 4rem;
+}
+
+.welcome .logo {
+  width: 7rem;
+  height: 7rem;
+  margin-bottom: 1rem;
+}
+
+/* Stores and people */
+
+.badge {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  font-weight: 750;
+}
+
+.tone-0 {
+  color: #9c1c48;
+  background: #ffd3df;
+}
+
+.tone-1 {
+  color: #664700;
+  background: #ffe07a;
+}
+
+.tone-2 {
+  color: #1d4b91;
+  background: #cfe3ff;
+}
+
+.tone-3 {
+  color: #5f2f9c;
+  background: #e8dbff;
+}
+
+.tone-4 {
+  color: #0b5c4c;
+  background: #c2f2e4;
+}
+
+/* The bar at the top */
+
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: var(--bar);
+  padding: 0 1.5rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--page);
+}
+
+:is(.top-bar, .list-panel) .logo {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.top-bar nav {
+  position: relative;
+}
+
+.icon {
+  width: 2.5rem;
+  padding: 0;
+  border-radius: var(--radius-small);
+}
+
+.line-icon {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chats-menu {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  width: min(22rem, 100vw - 2rem);
+  max-height: 70dvh;
+  padding: 0.5rem;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 1rem 2rem rgb(43 33 37 / 12%);
+}
+
+.chats-menu p {
+  margin: 0.5rem;
+}
+
+.chats-menu ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chats-menu a {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-small);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.chats-menu a:focus-visible {
+  outline-offset: -3px;
+}
+
+.chats-menu a:hover {
+  background: var(--sunken);
+}
+
+.chats-menu a.active {
+  font-weight: 650;
+  background: var(--lemon);
+}
+
+.chats-menu span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chats-menu time {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.chats-menu .active time {
+  color: inherit;
+}
+
+.chat-buttons {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.75rem;
+  margin-right: auto;
+}
+
+/* The list next to a page is as tall as the page, so the bar starts where it ends. */
+@media (min-width: 64rem) {
+  .top-bar {
+    padding-left: calc(var(--list-width) + 1.5rem);
+  }
+}
+
+/* Matches the other buttons in the bar. */
+.back-to-chat {
+  border-radius: var(--radius-small);
+}
+
+/* Gets shorter when there's no room for a long name. */
+.household-link {
+  flex-shrink: 1;
+  min-width: 0;
+  max-width: 18rem;
+  border-radius: var(--radius-small);
+}
+
+.household-link.active {
+  background: var(--line);
+}
+
+.household-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The chat */
+
+.chat {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 52rem;
+  min-height: calc(100dvh - var(--bar));
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 0;
+}
+
+.chat [role="log"] {
+  flex: 1;
+}
+
+/* A new chat: the question and the box sit together in the middle. */
+.chat.new {
+  justify-content: center;
+  padding-bottom: 12vh;
+}
+
+.chat.new [role="log"] {
+  flex: none;
+}
+
+.chat.new h1,
+.chat.new h1 + p {
+  text-align: center;
+}
+
+.chat.new h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 800;
+}
+
+.chat.new h1 + p {
+  margin: 0.5rem 0 1.5rem;
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+
+/* Messages */
+
+.message {
+  margin: 1.5rem 0;
+}
+
+.message > p {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.message.user {
+  width: fit-content;
+  max-width: 80%;
+  margin-left: auto;
+  padding: 0.7rem 1.1rem;
+  border-radius: var(--radius) var(--radius) 0.3rem var(--radius);
+  background: var(--lemon);
+}
+
+.message.browser {
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.message.browser > strong {
+  font-size: 1.1rem;
+}
+
+.message.browser > p:not([role]) {
+  margin-top: 0.25rem;
+  color: var(--muted);
+}
+
+.message [role="alert"] {
+  margin: 0.75rem 0 0;
+}
+
+.tool-note,
+.window-start {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0.75rem 0;
+  padding: 0.4rem 1rem;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  color: var(--muted);
+  background: var(--sunken);
+  overflow-wrap: anywhere;
+}
+
+.window-start {
+  margin-inline: auto;
+}
+
+/* Browsers for several stores, side by side */
+
+.trips {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+  align-items: start;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.trips .message {
+  min-width: 0;
+  margin: 0;
+}
+
+/* With room to spare, they spread out past the text. */
+@container (min-width: 55rem) {
+  .trips {
+    margin-inline: calc((100% - min(84rem, 100cqw - 3rem)) / 2);
+  }
+}
+
+/* The live browser */
+
+.trip figure {
+  margin: 1rem 0;
+}
+
+.trip figcaption {
+  margin-bottom: 0.5rem;
+  font-weight: 650;
+}
+
+.trip iframe {
+  display: block;
+  /* Small enough to see all of it, along with the log and the message box. */
+  width: min(100%, max(18rem, (100dvh - 33rem) * 1.6));
+  margin: 0 auto;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  background: var(--sunken);
+}
+
+.browser summary {
+  margin-top: 1rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.trip > p:last-child:not([role]) {
+  margin: 0.75rem 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.steps {
+  max-height: 20rem;
+  margin: 0.75rem 0 0;
+  padding: 0.75rem 1rem;
+  overflow-y: auto;
+  border-radius: var(--radius-small);
+  font-size: 0.9rem;
+  background: var(--sunken);
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+
+.running .steps {
+  max-height: 7rem;
+}
+
+.steps li + li {
+  margin-top: 0.4rem;
+}
+
+.steps .task {
+  white-space: pre-line;
+}
+
+.steps .task strong {
+  display: block;
+}
+
+.steps time {
+  margin-right: 0.6rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.steps .thought {
+  color: var(--muted);
+}
+
+.steps .problem {
+  font-weight: 600;
+  color: var(--danger);
+}
+
+/* Files */
+
+.files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.message .files {
+  margin: 0.25rem 0 0.5rem;
+}
+
+.files img {
+  display: block;
+  max-width: 100%;
+  max-height: 14rem;
+  border-radius: var(--radius-small);
+}
+
+.files figure {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 0.25rem;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.files figure img {
+  max-height: 6rem;
+}
+
+.files figure button {
+  min-height: 2rem;
+  padding: 0.2rem 0.75rem;
+  font-size: 0.9rem;
+}
+
+/* The message box */
+
+.composer {
+  position: sticky;
+  bottom: 0;
+  padding-bottom: 1rem;
+  background: linear-gradient(transparent, var(--page) 1.5rem);
+}
+
+.chat.new .composer {
+  position: static;
+}
+
+.chat.new textarea {
+  min-height: 3.5rem;
+}
+
+/* Ends the stores chat */
+.finish {
+  display: flex;
+  width: fit-content;
+  margin: 0 auto 0.75rem;
+  box-shadow: var(--shadow);
+}
+
+.composer-box {
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.composer-box:has(textarea:focus-visible) {
+  border-color: var(--brand);
+  outline: 1px solid var(--brand);
+}
+
+.composer p {
+  margin: 0 0 0.75rem;
+}
+
+.composer textarea {
+  display: block;
+  width: 100%;
+  min-height: 1.75rem;
+  max-height: 40dvh;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  font: inherit;
+  font-size: 1.05rem;
+  color: inherit;
+  background: none;
+  resize: none;
+  field-sizing: content;
+}
+
+.composer .files {
+  margin-bottom: 0.75rem;
+}
+
+::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.composer .actions {
+  margin-top: 0.5rem;
+}
+
+.add-files {
+  position: relative;
+  margin-right: auto;
+}
+
+.add-files:focus-within {
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* AI replies */
+
+.markdown {
+  overflow-wrap: anywhere;
+}
+
+.markdown > :first-child {
+  margin-top: 0;
+}
+
+.markdown > :last-child {
+  margin-bottom: 0;
+}
+
+.markdown :is(h1, h2, h3, h4, h5, h6) {
+  margin: 1.25rem 0 0.5rem;
+  font-size: 1.15rem;
+}
+
+.markdown :is(ul, ol) {
+  padding-left: 1.5rem;
+}
+
+.markdown li + li {
+  margin-top: 0.25rem;
+}
+
+.markdown .table {
+  margin: 1rem 0;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+}
+
+.markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.markdown :is(th, td) {
+  padding: 0.65rem 1rem;
+  text-align: left;
+  overflow-wrap: normal;
+}
+
+.markdown th {
+  font-weight: 650;
+  background: var(--sunken);
+}
+
+.markdown tbody tr {
+  border-top: 1px solid var(--line);
+}
+
+.markdown code {
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.35rem;
+  background: var(--sunken);
+}
+
+.markdown pre {
+  padding: 1rem;
+  overflow-x: auto;
+  border-radius: var(--radius-small);
+  background: var(--sunken);
+}
+
+.markdown pre code {
+  padding: 0;
+  background: none;
+}
+
+.markdown blockquote {
+  margin-inline: 0;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-small);
+  background: var(--sunken);
+}
+
+/* Choosing favorite stores */
+
+.stores-header {
+  position: sticky;
+  top: calc(var(--bar) + 1rem);
+  z-index: 1;
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.stores-header h1 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.stores-header ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  max-height: 9rem;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.store {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.store :is(strong, small) {
+  display: block;
+  line-height: 1.35;
+}
+
+.store small {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* The grocery list */
+
+.list {
+  container-type: inline-size;
+}
+
+/* Two halves of one switch */
+.tabs {
+  display: flex;
+  margin-bottom: 1rem;
+  padding: 0.25rem;
+  border-radius: var(--radius-small);
+  background: var(--line);
+}
+
+.tabs button {
+  flex: 1;
+  min-height: 2.25rem;
+  border-radius: 0.6rem;
+  color: var(--muted);
+  background: none;
+}
+
+.tabs button[aria-pressed="true"],
+.tabs button[aria-pressed="true"]:hover:not(:disabled) {
+  color: var(--text);
+  background: var(--surface);
+}
+
+.cart-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 1.25rem 0 0.5rem;
+}
+
+.cart-heading h2 {
+  margin: 0;
+  font-size: 1rem;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+.list > ul,
+.price-table {
+  margin: 0 0 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+}
+
+.list > ul {
+  padding: 0 0.75rem;
+  list-style: none;
+}
+
+/* When the list is empty: what to do first. */
+.empty-list {
+  margin: 1.5rem 0;
+  padding: 1.75rem 1.25rem;
+  border: 2px dashed var(--line);
+  border-radius: var(--radius);
+  text-align: center;
+  color: var(--muted);
+}
+
+.empty-list p {
+  margin: 0;
+  /* Even line lengths, instead of one word alone on the last line. */
+  text-wrap: balance;
+}
+
+.empty-list strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 1.1rem;
+  color: var(--text);
+}
+
+.empty-list-icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin: 0 auto 0.75rem;
+  border-radius: var(--radius-small);
+  color: var(--brand);
+  background: var(--surface);
+}
+
+.add-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.add-item input {
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid #8f858a;
+  border-radius: var(--radius-small);
+  font: inherit;
+  color: inherit;
+  background: var(--surface);
+}
+
+.add-item button {
+  width: 2.75rem;
+  min-height: 2.75rem;
+}
+
+/* The details only show up once there's an item to describe. */
+.add-item input[name="details"] {
+  grid-column: 1 / -1;
+}
+
+.add-item:has(input[name="name"]:placeholder-shown) input[name="details"]:placeholder-shown {
+  display: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.item + .item {
+  border-top: 1px solid var(--line);
+}
+
+.item label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  min-height: 3.25rem;
+  padding: 0.5rem 0;
+  cursor: pointer;
+}
+
+.item input {
+  flex: none;
+  width: 1.3rem;
+  height: 1.3rem;
+  margin: 0;
+}
+
+.item label span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.item :is(strong, small) {
+  display: block;
+  line-height: 1.35;
+}
+
+.item strong {
+  font-weight: 600;
+}
+
+.item small {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.item.checked strong {
+  font-weight: 400;
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+/* At 1, the minus becomes a bin. */
+.quantity {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+
+.quantity button {
+  width: 2rem;
+  min-height: 2rem;
+  padding: 0;
+  font-size: 1.1rem;
+  color: var(--muted);
+  background: none;
+}
+
+.quantity output {
+  min-width: 1.5rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* What the list costs at each store */
+
+.price-box {
+  position: relative;
+}
+
+/* In the empty corner of the table, in line with the items. */
+.check-button {
+  position: absolute;
+  top: 0.35rem;
+  left: 0.45rem;
+  z-index: 1;
+  width: 1.75rem;
+  min-height: 1.75rem;
+  padding: 0;
+  border-radius: 0.5rem;
+}
+
+.check-button[aria-busy="true"] svg {
+  animation: turn 1s linear infinite;
+}
+
+@keyframes turn {
+  to {
+    rotate: 1turn;
+  }
+}
+
+.prices > p:not([role]) {
+  margin: 0 0 1rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.price-table {
+  container-type: inline-size;
+  overflow-x: auto;
+}
+
+.price-table table {
+  width: 100%;
+  border-spacing: 0;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.price-table :is(th, td) {
+  padding: 0.6rem 0.4rem;
+  font-weight: 400;
+  text-align: right;
+  vertical-align: top;
+}
+
+.price-table :is(th, td):first-child {
+  padding-left: 0.75rem;
+  text-align: left;
+}
+
+.price-table :is(th, td):last-child {
+  padding-right: 0.75rem;
+}
+
+.price-table thead th {
+  font-weight: 650;
+}
+
+.price-table tbody tr:first-child > * {
+  border-top: 1px solid var(--line);
+}
+
+.price-table .sums > tr > * {
+  background: var(--sunken);
+}
+
+.price-table .sums th {
+  font-weight: 650;
+}
+
+.price-table small {
+  display: block;
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+.price-table th button {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 0;
+  padding: 0 0 0 1rem;
+  border-radius: 0.25rem;
+  font-weight: 600;
+  text-align: left;
+  color: inherit;
+  background: none;
+  overflow-wrap: break-word;
+}
+
+/* An item that wasn't checked, so there's nothing to open */
+.price-table th > span {
+  display: block;
+  padding-left: 1rem;
+  font-weight: 600;
+  overflow-wrap: break-word;
+}
+
+.price-table .empty {
+  padding-block: 1.5rem;
+  color: var(--muted);
+}
+
+.price-table th button:hover:not(:disabled) {
+  color: var(--brand);
+  background: none;
+}
+
+/* An arrow that turns when the item is open */
+.price-table th button::before {
+  content: "";
+  position: absolute;
+  top: 0.5em;
+  left: 0;
+  width: 0.4rem;
+  height: 0.4rem;
+  border: solid var(--muted);
+  border-width: 0 2px 2px 0;
+  rotate: -45deg;
+}
+
+.price-table th button[aria-expanded="true"]::before {
+  top: 0.4em;
+  rotate: 45deg;
+}
+
+@container (min-width: 20rem) {
+  .price-table td small {
+    white-space: nowrap;
+  }
+}
+
+/* Something to know: why a price is missing, or how a product differs */
+.price-table :is(th button small, .note) {
+  color: var(--danger);
+}
+
+.price-table dl {
+  margin: 0 0 0 1rem;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.price-table dl div + div {
+  margin-top: 0.6rem;
+}
+
+.price-table dt {
+  font-weight: 600;
+}
+
+.price-table dd {
+  margin: 0;
+}
+
+/* The list next to a page */
+
+.page {
+  container-type: inline-size;
+}
+
+.list-panel {
+  background: var(--sunken);
+}
+
+/* White, to stand out from the panel. */
+.list-panel .icon:not(.primary),
+.list-bar > button {
+  background: var(--surface);
+}
+
+/* In line with the bar next to it. */
+.list-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: -0.5rem 0 0.75rem;
+}
+
+.list-heading h2 {
+  flex: 1;
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+@media (min-width: 64rem) {
+  .with-list {
+    display: grid;
+    grid-template-columns: var(--list-width) minmax(0, 1fr);
+  }
+
+  .page {
+    grid-column: 2;
+  }
+
+  .list-panel {
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    height: 100dvh;
+    margin-top: calc(-1 * var(--bar));
+    padding: 1rem;
+    overflow-y: auto;
+    border-right: 1px solid var(--line);
+  }
+
+  /* The list has the logo, and its heading instead of the bar. */
+  .top-bar .logo,
+  .list-bar {
+    display: none;
+  }
+}
+
+/* Covers the page, which stays as it was underneath. */
+.list-panel.full {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  height: auto;
+  margin: 0;
+  padding: 1rem max(1rem, (100% - 46rem) / 2);
+  overflow-y: auto;
+  border: 0;
+
+  .list-bar {
+    display: none;
+  }
+}
+
+html:has(.list-panel.full) {
+  overflow: hidden;
+
+  :is(.top-bar, .page) {
+    visibility: hidden;
+  }
+}
+
+@media (max-width: 63.99rem) {
+  .with-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .list-panel {
+    position: sticky;
+    top: var(--bar);
+    z-index: 2;
+    padding: 0.5rem 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .list-panel:not(.full) > .list-heading {
+    display: none;
+  }
+
+  .list-bar {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .list-bar > button:first-child {
+    flex: 1;
+    justify-content: space-between;
+  }
+
+  .list-bar > button:first-child::after {
+    content: "Show";
+    font-size: 0.9rem;
+  }
+
+  .open > .list-bar > button:first-child::after {
+    content: "Hide";
+  }
+
+  /* Opens over the page, so that nothing moves. */
+  .list-panel:not(.full) > .list-panel-body {
+    display: none;
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+    max-height: 65dvh;
+    padding: 1rem;
+    overflow-y: auto;
+    border-bottom: 1px solid var(--line);
+    background: var(--sunken);
+    box-shadow: 0 1rem 2rem rgb(43 33 37 / 12%);
+  }
+
+  .list-panel.open > .list-panel-body {
+    display: block;
+  }
+
+  .with-list .chat {
+    min-height: calc(100dvh - var(--bar) - 3.6rem);
+  }
+
+  .stores-header {
+    top: calc(var(--bar) + 4.1rem);
+  }
+}
+
+/* Welcome, and the household page */
+
+.household {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+.household > h1 {
+  margin: 1rem 0 1.5rem;
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.household > .button:not(.primary) {
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.household.welcome {
+  max-width: 56rem;
+  padding-top: 8vh;
+}
+
+.welcome > h1 {
+  margin: 0;
+  font-size: clamp(2.25rem, 6vw, 3.5rem);
+}
+
+.welcome > form {
+  max-width: 34rem;
+}
+
+.welcome > form > p:first-child {
+  margin-top: 0;
+}
+
+/* What the app does, with an icon for each point. Overrides the page's list styles. */
+.welcome .pitch {
+  display: grid;
+  gap: 0.6rem;
+  max-width: 34rem;
+  margin: 1rem 0 2rem;
+  font-size: 1.1rem;
+}
+
+.welcome .pitch li {
+  justify-content: start;
+  gap: 0.75rem;
+  padding: 0;
+  border: 0;
+}
+
+.pitch-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--radius-small);
+  color: var(--brand);
+  background: var(--sunken);
+}
+
+.welcome > h1 + p:not([role="alert"]) {
+  max-width: 34rem;
+  margin: 0.75rem 0 2rem;
+  font-size: 1.15rem;
+  color: var(--muted);
+}
+
+.household > :is(form, section),
+.choices > form {
+  margin: 1rem 0;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.household h2 {
+  margin: 0 0 1rem;
+  font-size: 1.3rem;
+}
+
+.household section > p {
+  margin: 0 0 1rem;
+}
+
+.household ul {
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.household li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0;
+}
+
+.household li + li {
+  border-top: 1px solid var(--line);
+}
+
+.inline-form {
+  display: flex;
+  align-items: end;
+  gap: 0.75rem;
+}
+
+/* As tall as the box next to it. */
+.inline-form button {
+  min-height: 2.75rem;
+}
+
+.inline-form .field {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+  align-items: start;
+  gap: 1.25rem;
+}
+
+.choices > form {
+  margin: 0;
+}
+
+.choices h2 + p {
+  margin: -0.5rem 0 1rem;
+  color: var(--muted);
+}
+
+.field {
+  display: block;
+  margin: 0 0 1rem;
+  font-weight: 600;
+}
+
+.field-hint {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.field input {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  margin-top: 0.35rem;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid #8f858a;
+  border-radius: var(--radius-small);
+  font: inherit;
+  font-weight: 400;
+  color: inherit;
+  background: var(--surface);
+}
+
+.field input:focus-visible {
+  outline-offset: 0;
+}
+
+.welcome .actions:not(:last-child) {
+  margin-bottom: 1.25rem;
+}
+
+.household section > .inline-form + p {
+  margin-top: 1.25rem;
+}
+
+/* The invite page: joining as someone new, then picking an existing member */
+
+.invite > h1 {
+  font-size: clamp(2rem, 6vw, 3rem);
+  overflow-wrap: anywhere;
+}
+
+.join-match {
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-small);
+  background: var(--sunken);
+}
+
+/* Looks like a link, but does something here. */
+.link-button {
+  display: inline;
+  min-height: 0;
+  padding: 0;
+  border-radius: 0.2rem;
+  color: var(--brand-strong);
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.link-button:hover:not(:disabled) {
+  background: none;
+  text-decoration-thickness: 2px;
+}
+
+/* Smaller, and without the form's box. */
+.invite > .join-returning {
+  max-width: 34rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.join-returning > p:not([role="alert"]) {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+}
+
+.invite .join-returning ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+}
+
+.invite .join-returning li {
+  padding: 0;
+  border: 0;
+}
+
+.chip {
+  min-height: 2.25rem;
+  padding: 0.25rem 0.9rem;
+  border: 1px solid var(--line);
+  font-size: 0.95rem;
+  background: var(--surface);
+}
+
+@media (max-width: 48rem) {
+  /* Easy to reach with a thumb. */
+  .join-form > .primary {
+    width: 100%;
+  }
+}
+
+.invite-code {
+  width: fit-content;
+  padding: 0.5rem 1.1rem;
+  border-radius: var(--radius-small);
+  font-size: 1.5rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  background: var(--lemon);
+  overflow-wrap: anywhere;
+}
+
+/* Phones */
+
+@media (max-width: 48rem) {
+  .top-bar {
+    padding: 0 1rem;
+  }
+
+  /* As wide as the screen, instead of starting at its button. */
+  .top-bar nav {
+    position: static;
+  }
+
+  .chats-menu {
+    left: 1rem;
+  }
+
+  .chat {
+    padding: 1rem 1rem 0;
+  }
+
+  .message.user {
+    max-width: 90%;
+  }
+}

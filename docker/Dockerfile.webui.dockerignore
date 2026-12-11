@@ -1,0 +1,7 @@
+# Relative to the web-ui/ folder.
+node_modules/
+dist/
+.tanstack/
+.env*
+.gitignore
+*.log

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <!-- Groceries: a carton of milk and some greens -->
+  <path d="M58 32l2.5-5h9l2.5 5v18H58z" fill="#cfe3ff"/>
+  <path d="M58 32h14v4H58z" fill="#5b9bf3"/>
+  <circle cx="77" cy="41" r="5.5" fill="#35b58d"/>
+  <circle cx="85" cy="42" r="5" fill="#35b58d"/>
+  <circle cx="82" cy="36" r="5.5" fill="#4ccca3"/>
+  <path d="M77 42h7v7h-7z" fill="#4ccca3"/>
+  <!-- The cart -->
+  <path d="M38 41h5a5 5 0 0 1 4.8 3.8L50 52" fill="none" stroke="#a11a49" stroke-width="5" stroke-linecap="round"/>
+  <path d="M49 48h41a4 4 0 0 1 3.9 4.9l-4.5 19a7 7 0 0 1-6.8 5.4H60.5a7 7 0 0 1-6.8-5.5z" fill="#c8265d"/>
+  <path d="M55 57h33M57 66h29" stroke="#a11a49" stroke-width="2.5" stroke-linecap="round" opacity="0.55"/>
+  <circle cx="61" cy="85" r="6" fill="#2b2125"/>
+  <circle cx="83" cy="85" r="6" fill="#2b2125"/>
+  <circle cx="61" cy="85" r="2.4" fill="#ffe685"/>
+  <circle cx="83" cy="85" r="2.4" fill="#ffe685"/>
+  <!-- The goose, pushing. A darker edge keeps it visible on light backgrounds. -->
+  <path d="M19 71v13M28 70v14" stroke="#f59a23" stroke-width="3" stroke-linecap="round"/>
+  <path d="M14 86h8M23 86h8" stroke="#f59a23" stroke-width="3.5" stroke-linecap="round"/>
+  <g fill="#cdbfb0">
+    <ellipse cx="22" cy="59" rx="17.5" ry="13.5" transform="rotate(-15 22 59)"/>
+    <circle cx="28" cy="20" r="9.5"/>
+    <path d="M10 60L0.5 49.5L14 51z"/>
+  </g>
+  <path d="M25 52C20 40 31 34 28 22" fill="none" stroke="#cdbfb0" stroke-width="13" stroke-linecap="round"/>
+  <g fill="#efe8df">
+    <ellipse cx="22" cy="59" rx="16" ry="12" transform="rotate(-15 22 59)"/>
+    <circle cx="28" cy="20" r="8"/>
+    <path d="M10 59L3 51.5L14 52.5z"/>
+  </g>
+  <path d="M25 52C20 40 31 34 28 22" fill="none" stroke="#efe8df" stroke-width="10" stroke-linecap="round"/>
+  <path d="M33.5 17.5q8.5 1.5 12.5 5q-5 3.5-13 1.5z" fill="#f59a23"/>
+  <circle cx="30" cy="18" r="2.2" fill="#2b2125"/>
+  <circle cx="30.8" cy="17.2" r="0.8" fill="#fff"/>
+  <circle cx="25.5" cy="23.5" r="2.3" fill="#ff8fb3"/>
+  <!-- Its wing on the handle -->
+  <path d="M12 59Q19 46 40 40.5Q38 47 31 53Q24 60 17 64Q12 64 12 59z" fill="#d8cdc0"/>
+</svg>

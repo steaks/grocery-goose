@@ -1,0 +1,37 @@
+# The API server. Built from the server/ folder: see deploy-server in the Makefile.
+
+# =============================================
+# Stage 1: Builder
+# =============================================
+FROM node:24-slim AS builder
+
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY tsconfig.json ./
+COPY src ./src
+RUN npm run build
+
+# =============================================
+# Stage 2: Runner
+# =============================================
+FROM node:24-slim AS runner
+
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev && npm cache clean --force
+COPY --from=builder /app/dist ./dist
+# The server loads this at startup. Cloud Run's own settings take precedence,
+# such as DATABASE_HOST, which the Makefile points at the Cloud SQL socket.
+COPY .env ./.env
+
+RUN chown -R node:node /app
+USER node
+
+ENV NODE_ENV=production
+# Accept connections from Cloud Run, not just from inside the container.
+ENV HOST=0.0.0.0
+ENV PORT=8080
+EXPOSE 8080
+
+CMD ["node", "--enable-source-maps", "dist/index.js"]

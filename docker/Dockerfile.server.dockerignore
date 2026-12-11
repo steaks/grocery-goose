@@ -1,0 +1,7 @@
+# Relative to the server/ folder. .env is copied on purpose.
+node_modules/
+dist/
+# A saved Chrome profile, which can hold sign-in cookies.
+.browser-profile/
+.gitignore
+*.log
