@@ -6,7 +6,7 @@ Manage your family's grocery list and compare prices at your local grocery store
 
 ## Getting Started
 
-André and Luccas, I have created families for you. Grocery Goose works for American grocery stores, so I moved your families to towns in Colorado. Please join your family!
+André and Luccas, I have created families for you. Grocery Goose works for American grocery stores, so I moved your families to towns in Colorado. Hope you like mountains and snow. Please join your family!
 
 [Join André's Family](https://grocerygoose.stevenwexler.me/join/RBUMZCGNPZ)
 
