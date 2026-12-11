@@ -1,26 +1,46 @@
+<img src="web-ui/src/logo.svg" alt="Grocery Goose logo: a goose pushing a shopping cart" width="120">
+
 # Grocery Goose
 
 Manage your family's grocery list and compare prices at your local grocery stores.
 
 ## Getting Started
 
-André and Luccas, I have created families for you. Grocery Goose works for American grocery stores, so I moved your familes to towns in Colorado. Hope you like mountains and snow ;)
+André and Luccas, I have created families for you. Grocery Goose works for American grocery stores, so I moved your families to towns in Colorado. Please join your family!
 
-Please join your respective family.
+[Join André's Family](https://grocerygoose.stevenwexler.me/join/RBUMZCGNPZ)
 
-André, please join **André's Family** [here](https://grocerygoose.stevenwexler.me/join/RBUMZCGNPZ). Your family lives in Golden, CO. Your family shops at the [King Soopers on Golden Rd](https://maps.app.goo.gl/B94krKmertB4CX5MA) and [Safeway on Jackson St](https://maps.app.goo.gl/Uf5Noi53usCsFDDU6).
+[Join Luccas's Family](https://grocerygoose.stevenwexler.me/join/T2HRZ5KYUX)
 
-Luccas, please join **Luccas's Family** [here](https://grocerygoose.stevenwexler.me/join/T2HRZ5KYUX). Your family lives in Conifer, CO. Your family shops at the [King Soopers on Conifer Rd](https://maps.app.goo.gl/t39tRJMGCSF6xPmD9) in Aspen Park and [Safeway on Main St](https://maps.app.goo.gl/t6mTzVzT1qa657zZA).
+*André, your family lives in Golden, CO. Your family shops at the [King Soopers on Golden Rd](https://maps.app.goo.gl/B94krKmertB4CX5MA) and [Safeway on Jackson St](https://maps.app.goo.gl/Uf5Noi53usCsFDDU6).*
+
+*Luccas, your family lives in Conifer, CO. Your family shops at the [King Soopers on Conifer Rd](https://maps.app.goo.gl/t39tRJMGCSF6xPmD9) in Aspen Park and [Safeway on Main St](https://maps.app.goo.gl/t6mTzVzT1qa657zZA).*
 
 ## How do you use Grocery Goose?
 
-The AI helps you manage a grocery list and compare prices at your local grocery stores. It has read and edit access to your grocery list, and it can search for prices at your local grocery stores. Ask it things like "How much does 2% Milk cost, add eggs, will I pay less at King Soopers or Safeway?"
+The AI helps you manage a grocery list and compare prices at your local grocery stores. It has read and edit access to your grocery list, and it can search for prices at your local grocery stores. Ask it things like:
+
+- "How much does 2% milk cost?"
+- "Add eggs to my list."
+- "Will I pay less at King Soopers or Safeway?"
+
+
+Ask the chat to manage your grocery lists or check prices:
+
+![The Prices tab: each item's price at Safeway and King Soopers, with a total for each store](docs/screenshots/prices.png)
+
+
+Grocery Goose uses a browser to check prices at your stores:
+
+![A price check: browsers at Safeway and King Soopers searching for 2% milk, each with its live view and steps](docs/screenshots/price-check.png)
 
 *Note: There is an observability page that we will look at in our interview, so be aware that your messages will be visible.*
 
 ## Observability Page
 
 Go to the [observability page](https://grocerygoose.stevenwexler.me/observability). You can see LLM costs, latency, tool calls, and messages.
+
+![The observability page: a summary of replies, failures, cost and typical time, then each message with its household, steps, time and cost](docs/screenshots/observability.png)
 
 ## Server Architecture
 
